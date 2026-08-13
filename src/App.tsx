@@ -8,11 +8,6 @@ const IS_WEBGPU_AVAILABLE = !!navigator.gpu;
 // 下一步实现聊天区自动滚动时使用，暂时保留该阈值。
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const STICKY_SCROLL_THRESHOLD = 120;
-const EXAMPLES = [
-  "Solve the equation x^2 - 3x + 2 = 0",
-  "Lily is three times older than her son. In 15 years, she will be twice as old as him. How old is she now?",
-  "Write python code to compute the nth fibonacci number.",
-];
 
 function App() {
  // Create a reference to the worker object.
@@ -281,19 +276,6 @@ function App() {
           className="overflow-y-auto scrollbar-thin w-full flex flex-col items-center h-full"
         >
           <Chat messages={messages} />
-          {messages.length === 0 && (
-            <div>
-              {EXAMPLES.map((msg, i) => (
-                <div
-                  key={i}
-                  className="m-1 border border-gray-300 dark:border-gray-600 rounded-md p-2 bg-gray-100 dark:bg-gray-700 cursor-pointer"
-                  onClick={() => onEnter(msg)}
-                >
-                  {msg}
-                </div>
-              ))}
-            </div>
-          )}
           <p className="text-center text-sm min-h-6 text-gray-500 dark:text-gray-300">
             {tps && messages.length > 0 && (
               <>
